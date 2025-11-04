@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>700 Receitas de Bolos e Recheios - R$ 9,97</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Notificações de Compra */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-left: 4px solid #28a745;
+            z-index: 1000;
+            transform: translateX(400px);
+            opacity: 0;
+            transition: all 0.5s ease;
+            max-width: 300px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .notification .buyer {
+            font-weight: bold;
+            color: #28a745;
+            font-size: 14px;
+        }
+
+        .notification .message {
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .notification .time {
+            font-size: 11px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255,255,255,0.95);
+            padding: 20px 0;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero {
+            background: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        .hero .price {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero .original-price {
+            font-size: 2rem;
+            color: #95a5a6;
+            text-decoration: line-through;
+            margin-right: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 20px 40px;
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(40, 167, 69, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Seções */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section.white {
+            background: white;
+        }
+
+        .section.gray {
+            background: #f8f9fa;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+
+        /* O que você receberá */
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .benefit {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .benefit:hover {
+            transform: translateY(-10px);
+        }
+
+        .benefit .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .benefit h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .benefit p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        /* Grid de Depoimentos */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid #e8f5e8;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(40, 167, 69, 0.2);
+            border-color: #28a745;
+        }
+
+        .testimonial-card img {
+            display: none;
+        }
+
+        .testimonial-content {
+            padding: 25px;
+        }
+
+        .testimonial-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-header h4 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-text {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .verified {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* Garantia */
+        .guarantee {
+            background: #28a745;
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .guarantee h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .guarantee p {
+            font-size: 1.2rem;
+        }
+
+        /* FAQ */
+        .faq {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: #f8f9fa;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-answer.open {
+            padding: 20px;
+            max-height: 200px;
+        }
+
+        /* Planos de Preço */
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card.basic {
+            border-color: #6c757d;
+        }
+
+        .pricing-card.popular {
+            border-color: #28a745;
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%);
+        }
+
+        .pricing-card.premium {
+            border-color: #ffc107;
+            background: linear-gradient(135deg, #fffbf0 0%, #fff3cd 100%);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #28a745;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .plan-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .plan-price {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .plan-price .currency {
+            font-size: 1.5rem;
+            color: #666;
+            margin-right: 5px;
+        }
+
+        .plan-price .amount {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .original-price-small {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-right: 10px;
+            align-self: flex-start;
+        }
+
+        .plan-subtitle {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        .plan-features {
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .feature {
+            padding: 8px 0;
+            font-size: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .feature:last-child {
+            border-bottom: none;
+        }
+
+        .feature.not-included {
+            color: #999;
+        }
+
+        .plan-btn {
+            display: block;
+            width: 100%;
+            padding: 15px 0;
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .plan-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+        }
+
+        .pricing-card.basic .plan-btn {
+            background: linear-gradient(45deg, #6c757d, #5a6268);
+        }
+
+        .pricing-card.premium .plan-btn {
+            background: linear-gradient(45deg, #ffc107, #e0a800);
+        }
+
+        /* Responsivo */            @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .price {
+                font-size: 3rem;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-cards {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .pricing-card.popular {
+                transform: none;
+            }
+            
+            .plan-price .amount {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notificações de Compra -->
+    <div class="notification" id="notification">
+        <div class="buyer"></div>
+        <div class="message">Acabou de adquirir o ebook</div>
+        <div class="time"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <h2>🍰 OFERTA ESPECIAL POR TEMPO LIMITADO 🍰</h2>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+            <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/4364c49d-77f0-42e3-8b20-6d5810e4cf7a.png" alt="700 Receitas de Bolos e Recheios - Ebook" style="max-width: 350px; width: 100%; margin: 0 auto 30px; display: block; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+            
+            <h1>700 Receitas de Bolos e Recheios</h1>
+            <p class="subtitle">As receitas mais deliciosas que vendem como água!</p>
+            
+            <p style="font-size: 1.3rem; margin: 30px 0; color: #666;">👇 Escolha a melhor opção para você 👇</p>
+            
+            <!-- Cronômetro de 5 minutos -->
+            <div style="max-width: 600px; margin: 20px auto;">
+                <div style="background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                    <p style="font-size: 1.1rem; font-weight: bold; color: #e74c3c; margin-bottom: 15px;">⏰ Oferta expira em:</p>
+                    <div id="timer" style="font-size: 2rem; font-weight: bold; color: #2c3e50; margin-bottom: 15px;">05:00</div>
+                    <div style="background: #e0e0e0; height: 20px; border-radius: 10px; overflow: hidden;">
+                        <div id="progressBar" style="background: linear-gradient(45deg, #e74c3c, #c0392b); height: 100%; width: 100%; transition: width 1s linear;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Planos de Preço -->
+    <div class="section gray">
+        <div class="container">
+            <h2>🎯 Escolha Seu Plano</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card basic">
+                    <div class="plan-header">
+                        <h3>Básico</h3>
+                        <div class="plan-price">
+                            <span class="currency">R$</span>
+                            <span class="amount">4,99</span>
+                        </div>
+                        <p class="plan-subtitle">Para quem está começando</p>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature">✅ 1 Ebook de Receitas</div>
+                        <div class="feature">✅ Receitas Selecionadas</div>
+                        <div class="feature">✅ Suporte por Email</div>
+                        <div class="feature not-included">❌ Acesso Vitalício</div>
+                        <div class="feature not-included">❌ Planilha de Precificação</div>
+                    </div>
+                    <a href="https://pay.kiwify.com.br/X0rlHFJ" class="plan-btn">Começar Agora</a>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="popular-badge">MAIS POPULAR</div>
+                    <div class="plan-header">
+                        <h3>Completo</h3>
+                        <div class="plan-price">
+                            <span class="original-price-small">R$ 47,00</span>
+                            <span class="currency">R$</span>
+                            <span class="amount">9,97</span>
+                        </div>
+                        <p class="plan-subtitle">Melhor custo-benefício</p>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature">✅ 700 Receitas de Bolos e Recheios</div>
+                        <div class="feature">✅ Acesso Vitalício</div>
+                        <div class="feature">✅ 2 Ebooks Bônus</div>
+                        <div class="feature">✅ Certificado Digital</div>
+                        <div class="feature">✅ Suporte Premium</div>
+                    </div>
+                    <a href="https://pay.kiwify.com.br/BVl0J1f" class="plan-btn">Garantir Agora</a>
+                </div>
+
+                <div class="pricing-card premium">
+                    <div class="plan-header">
+                        <h3>Premium</h3>
+                        <div class="plan-price">
+                            <span class="currency">R$</span>
+                            <span class="amount">27,00</span>
+                        </div>
+                        <p class="plan-subtitle">Experiência completa</p>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature">✅ 700 Receitas de Bolos e Recheios</div>
+                        <div class="feature">✅ 3 Ebooks Bônus</div>
+                        <div class="feature">✅ Acesso Vitalício</div>
+                        <div class="feature">✅ Planilha de Precificação</div>
+                        <div class="feature">✅ Suporte VIP</div>
+                        <div class="feature">✅ Atualizações Gratuitas</div>
+                    </div>
+                    <a href="https://pay.kiwify.com.br/8aK3ycl" class="plan-btn">Quero Premium</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- O que você receberá -->
+    <div class="section white">
+        <div class="container">
+            <h2>🎁 O Que Você Vai Receber</h2>
+            <div class="benefits">
+                <div class="benefit">
+                    <div class="icon">📚</div>
+                    <h3>700 Receitas Exclusivas</h3>
+                    <p>Bolos e recheios que fazem sucesso e vendem muito</p>
+                </div>
+                <div class="benefit">
+                    <div class="icon">📊</div>
+                    <h3>Planilha de Precificação</h3>
+                    <p>Calcule o preço ideal para ter lucro garantido</p>
+                </div>
+                <div class="benefit">
+                    <div class="icon">🏆</div>
+                    <h3>Certificado de Conclusão</h3>
+                    <p>Comprove sua especialização em confeitaria</p>
+                </div>
+                <div class="benefit">
+                    <div class="icon">♾️</div>
+                    <h3>Acesso Vitalício</h3>
+                    <p>Para sempre, sem mensalidades ou taxas extras</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Depoimentos -->
+    <div class="section gray">
+        <div class="container">
+            <h2>💬 O que nossos alunos dizem</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <img src="IMG_20251015_094835_506.jpg" alt="">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <h4>Joana</h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p class="testimonial-text">"Nem terminei o curso ainda e já recuperei o investimento com as primeiras encomendas que recebi, amei o curso"</p>
+                        <span class="verified">✓ Compra Verificada</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="IMG_20251015_094835_108.jpg" alt="">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <h4>Isabela</h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p class="testimonial-text">"Aprendi a fazer uma variedade incrível de receitas, desde clássicos como tortas e bolos até sobremesas mais exóticas e sofisticadas. Agora, tenho um repertório vasto de receitas para encantar qualquer paladar!"</p>
+                        <span class="verified">✓ Compra Verificada</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="IMG_20251021_083647_105.jpg" alt="">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <h4>Fernanda</h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p class="testimonial-text">"Estou amando essa experiência com vc. Obrigada por tudo 🤍"</p>
+                        <span class="verified">✓ Compra Verificada</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="IMG_20251015_094834_403.jpg" alt="">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <h4>Sofia</h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p class="testimonial-text">"Fazer o curso de confeitaria foi um investimento inteligente para o meu futuro. Aprendi não apenas a fazer doces de alta qualidade, mas também a como precificar meus produtos e conquistar clientes."</p>
+                        <span class="verified">✓ Compra Verificada</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="IMG_20251021_083648_858.jpg" alt="">
+                    <div class="testimonial-content">
+                        <div class="testimonial-header">
+                            <h4>Roberta</h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p class="testimonial-text">"Fico muito feliz com o seu feedback! 😊 Ótimo saber que você gostou. Qualquer coisa que precisar, estou à disposição!"</p>
+                        <span class="verified">✓ Compra Verificada</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Garantia -->
+    <div class="section gray">
+        <div class="container">
+            <div class="guarantee">
+                <h3>🛡️ Garantia de 7 Dias</h3>
+                <p>Se não ficar satisfeito, devolvemos seu dinheiro. Sem complicações!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section white">
+        <div class="container">
+            <h2>❓ Perguntas Frequentes</h2>
+            <div class="faq">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Como recebo o material após a compra?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Após a confirmação do pagamento, você receberá o acesso por email em até 5 minutos.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Por quanto tempo tenho acesso?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O acesso é vitalício! Você pode acessar quando quiser, para sempre.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        As receitas funcionam mesmo?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! São receitas testadas e aprovadas, usadas por confeiteiros profissionais.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action Final -->
+    <div class="section" style="background: linear-gradient(135deg, #28a745, #20c997); color: white; text-align: center;">
+        <div class="container">
+            <h2>🚀 Não Perca Esta Oportunidade!</h2>
+            <p style="font-size: 1.3rem; margin: 20px 0;">Transforme sua paixão por doces em uma fonte de renda</p>
+            <div class="price" style="color: white;">R$ 9,97</div>
+            <a href="https://pay.kiwify.com.br/BVl0J1f" class="btn" style="background: white; color: #28a745; margin-top: 20px;">💳 GARANTIR MINHA VAGA</a>
+        </div>
+    </div>
+
+    <script>
+        // FAQ
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const isOpen = answer.classList.contains('open');
+            
+            // Fechar todas
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                item.classList.remove('open');
+            });
+            document.querySelectorAll('.faq-question span').forEach(item => {
+                item.textContent = '+';
+            });
+            
+            // Abrir/fechar atual
+            if (!isOpen) {
+                answer.classList.add('open');
+                element.querySelector('span').textContent = '-';
+            }
+        }
+
+        // Notificações de Compra
+        const buyers = [
+            'Maria Silva', 'João Santos', 'Ana Costa', 'Pedro Oliveira', 'Lucia Ferreira',
+            'Carlos Souza', 'Fernanda Lima', 'Ricardo Alves', 'Juliana Rocha', 'Marcos Paulo',
+            'Beatriz Martins', 'Diego Mendes', 'Camila Ribeiro', 'Felipe Torres', 'Roberta Dias'
+        ];
+
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            const buyerElement = notification.querySelector('.buyer');
+            const timeElement = notification.querySelector('.time');
+            
+            const randomBuyer = buyers[Math.floor(Math.random() * buyers.length)];
+            const randomTime = Math.floor(Math.random() * 10) + 1;
+            
+            buyerElement.textContent = randomBuyer;
+            timeElement.textContent = `${randomTime} minutos atrás`;
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Mostrar notificação a cada 8 segundos
+        setInterval(showNotification, 8000);
+        
+        // Primeira notificação após 3 segundos
+        setTimeout(showNotification, 3000);
+
+        // Cronômetro de 5 minutos
+        let timeLeft = 300; // 5 minutos em segundos
+        const timerElement = document.getElementById('timer');
+        const progressBar = document.getElementById('progressBar');
+        
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            
+            timerElement.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            
+            // Atualizar barra de progresso
+            const progress = (timeLeft / 300) * 100;
+            progressBar.style.width = progress + '%';
+            
+            if (timeLeft <= 0) {
+                timerElement.textContent = '00:00';
+                timerElement.style.color = '#e74c3c';
+                progressBar.style.width = '0%';
+                return;
+            }
+            
+            timeLeft--;
+            setTimeout(updateTimer, 1000);
+        }
+        
+        updateTimer();
+    </script>
+</body>
+</html>
